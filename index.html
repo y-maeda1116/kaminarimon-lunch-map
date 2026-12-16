@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>雷門周辺 平日ランチマップ（半径1km）</title>
+    <meta name="description" content="浅草・雷門から半径1kmの平日ランチのお店を、OpenStreetMap の地図で探せるマップ。ジャンル・ランチの時間・予算を確認でき、今の時刻に営業中かどうかも色で分かります。">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://a.tile.openstreetmap.org">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
@@ -20,9 +24,9 @@
         <div id="time-status" class="text-sm font-medium text-gray-500"></div>
     </header>
 
-    <div class="flex flex-1 relative overflow-hidden">
+    <main class="flex flex-1 relative overflow-hidden">
         <div id="map" class="w-full h-full"></div>
-    </div>
+    </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="lunchSpots.js"></script>
@@ -36,11 +40,13 @@
 
         // 背景地図（OpenStreetMap）の読み込み
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            detectRetina: true, // 高解像度ディスプレイでは 1 つ上のズームのタイルを取得して鮮明にする
             attribution: '© OpenStreetMap contributors'
         }).addTo(map);
 
         // 中心点（雷門）に目立つピンを配置
         const centerMarker = L.marker([centerLat, centerLng], {
+            title: '中心地: 雷門', // キーボード操作・読み上げ用の名前
             icon: L.divIcon({
                 className: 'bg-red-500 w-4 h-4 rounded-full border-2 border-white shadow-lg flex items-center justify-center',
                 html: '<div class="w-1.5 h-1.5 bg-white rounded-full"></div>',
@@ -112,7 +118,7 @@
                 </div>
             `;
 
-            L.marker([spot.lat, spot.lng], { icon: customIcon })
+            L.marker([spot.lat, spot.lng], { icon: customIcon, title: spot.name })
                 .addTo(map)
                 .bindPopup(popupContent);
         });
