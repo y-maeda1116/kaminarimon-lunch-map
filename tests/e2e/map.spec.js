@@ -1,6 +1,5 @@
 // @ts-check
 const path = require('path');
-const fs = require('fs');
 const { test, expect } = require('@playwright/test');
 const { lunchSpots } = require('../../lunchSpots.js');
 
