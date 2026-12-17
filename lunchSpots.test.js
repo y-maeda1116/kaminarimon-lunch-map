@@ -177,12 +177,14 @@ describe('Tailwind CDN 除去の整合性', () => {
             /class="([^"]+)"/g,
             /className:\s*'([^']+)'/g,
             /className:\s*`([^`]+)`/g,
+            // eslint-disable-next-line security/detect-unsafe-regex -- 入力はこのリポジトリの index.html / styles.css だけで、区切りの - で分かれるため指数的な再試行は起きない（テスト内のみ）
             /'((?:bg|text)-[\w-]+(?:\s+[\w-]+)*)'/g,
         ];
         const used = new Set();
         for (const re of patterns) {
             for (const m of html.matchAll(re)) {
                 m[1].split(/\s+/).forEach(t => {
+                    // eslint-disable-next-line security/detect-unsafe-regex -- 入力はこのリポジトリの index.html / styles.css だけで、区切りの - で分かれるため指数的な再試行は起きない（テスト内のみ）
                     if (/^[a-z][a-z0-9]*(-[a-z0-9.]+)*$/.test(t)) used.add(t);
                 });
             }
@@ -194,6 +196,7 @@ describe('Tailwind CDN 除去の整合性', () => {
     });
 
     it('styles.css に未使用のクラス定義がない', () => {
+        // eslint-disable-next-line security/detect-unsafe-regex -- 入力はこのリポジトリの index.html / styles.css だけで、区切りの - で分かれるため指数的な再試行は起きない（テスト内のみ）
         const defined = [...css.matchAll(/^\.([a-z][a-z0-9]*(-[a-z0-9.]+)*)\s*[,{]/gm)]
             .map(m => m[1].replace(/\\\./g, '.'));
         assert.ok(defined.length > 30, `クラス定義の抽出に失敗した(defined=${defined.length})`);
@@ -202,12 +205,14 @@ describe('Tailwind CDN 除去の整合性', () => {
             /class="([^"]+)"/g,
             /className:\s*'([^']+)'/g,
             /className:\s*`([^`]+)`/g,
+            // eslint-disable-next-line security/detect-unsafe-regex -- 入力はこのリポジトリの index.html / styles.css だけで、区切りの - で分かれるため指数的な再試行は起きない（テスト内のみ）
             /'((?:bg|text)-[\w-]+(?:\s+[\w-]+)*)'/g,
         ];
         const used = new Set();
         for (const re of patterns) {
             for (const m of html.matchAll(re)) {
                 m[1].split(/\s+/).forEach(t => {
+                    // eslint-disable-next-line security/detect-unsafe-regex -- 入力はこのリポジトリの index.html / styles.css だけで、区切りの - で分かれるため指数的な再試行は起きない（テスト内のみ）
                     if (/^[a-z][a-z0-9]*(-[a-z0-9.]+)*$/.test(t)) used.add(t);
                 });
             }
